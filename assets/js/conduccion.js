@@ -2,6 +2,7 @@
    a cargo de coinpre.js y coinpre-tracking.js. */
 (() => {
   'use strict';
+  const siteRoot = document.documentElement.dataset.root || '/';
   const { courses, combinedRates, officeHours, spaces, journeys } = window.COINPRE_CEA;
   const $ = (selector) => document.querySelector(selector);
   const all = (selector) => [...document.querySelectorAll(selector)];
@@ -367,7 +368,7 @@
     $('#cea-age').textContent = ageLabel(course);
     $('#cea-summary').textContent = course.summary;
     $('#cea-highlights').replaceChildren(...course.topics.map((topic) => textNode('li', topic)));
-    $('#cea-photo').src = 'assets/images/' + course.image;
+    $('#cea-photo').src = siteRoot + 'assets/images/' + course.image;
     $('#cea-photo').alt = course.alt;
     const view = $('.cea-view-model');
     view.hidden = !course.model;
@@ -552,7 +553,7 @@
       select
         .querySelector('.cea-selected')
         .replaceChildren(textNode('b', course.code), textNode('span', course.short));
-      select.parentElement.nextElementSibling.src = 'assets/images/' + course.image;
+      select.parentElement.nextElementSibling.src = siteRoot + 'assets/images/' + course.image;
       $('[data-pick="' + i + '"]').firstChild.textContent = 'Ver ' + optionLabel(course) + ' ';
     });
     const car = [left, right].find((c) => c === 'B1' || c === 'C1');
@@ -613,7 +614,7 @@
       ask.addEventListener('click', () =>
         window.dispatchEvent(
           new CustomEvent('coinpre:lead', {
-            detail: { event: 'whatsapp_click', page: location.pathname.split('/').pop() },
+            detail: { event: 'whatsapp_click', page: document.documentElement.dataset.page },
           })
         )
       );
@@ -753,7 +754,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     const picture = document.createElement('img');
-    picture.src = 'assets/images/' + course.image;
+    picture.src = siteRoot + 'assets/images/' + course.image;
     picture.alt = '';
     picture.loading = 'lazy';
     const label = textNode('span', course.short);
@@ -871,7 +872,7 @@
   // Las fotos y sus miniaturas comparten la información de la sede.
   const gallery = $('#cea-gallery');
   const full = $('#cea-full-photo');
-  const photoUrl = (space) => 'assets/images/' + space.image;
+  const photoUrl = (space) => siteRoot + 'assets/images/' + space.image;
   let slide = 0;
   function showSpace(index) {
     slide = (index + spaces.length) % spaces.length;
@@ -1006,7 +1007,7 @@
   function loadLocal(src) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'assets/js/' + src;
+      script.src = siteRoot + 'assets/js/' + src;
       script.onload = resolve;
       script.onerror = () => reject(new Error('No se pudo cargar ' + src));
       document.head.appendChild(script);
@@ -1073,7 +1074,7 @@
     if (!course.model) return;
     vehicle = course;
     $('#cea-model-title').textContent = course.code + ' · ' + course.name;
-    poster.src = 'assets/images/' + course.image;
+    poster.src = siteRoot + 'assets/images/' + course.image;
     poster.alt = course.alt;
     viewer.showModal();
     switchView('3d');
@@ -1143,7 +1144,7 @@
       child.addEventListener(event, () => courseMenu.classList.remove('cea-dismissed'));
     }
   }
-  all('.cp-header a[href*="coinpre-cursos-conduccion.html#"]').forEach((link) =>
+  all('.cp-header a[href*="/conduccion#"], .cp-header a[href*="/conduccion/#"]').forEach((link) =>
     link.addEventListener('click', () => {
       const branch = link.closest('.cp-dropdown');
       branch?.classList.remove('is-open');

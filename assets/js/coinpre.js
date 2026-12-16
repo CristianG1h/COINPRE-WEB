@@ -2,7 +2,8 @@
 (() => {
  'use strict';
  const phone = '573107918133'; // Línea comercial principal confirmada para todos los enlaces de WhatsApp.
- const path = location.pathname.split('/').pop() || 'index.html';
+ // PHP, Supabase y las conversiones conservan el identificador de origen del formulario.
+ const path = document.documentElement.dataset.page || 'index.html';
  const contexts = {
   'index.html': ['Información general', ['¿Cuál será tu próximo paso?', 'Alturas, confinados o conducción', 'Encuentra la formación que buscas']],
   'coinpre-cursos-alturas.html': ['Trabajo en alturas', ['Da el siguiente paso con seguridad', '¿Necesitas tu reentrenamiento?', 'Consulta requisitos y programación']],

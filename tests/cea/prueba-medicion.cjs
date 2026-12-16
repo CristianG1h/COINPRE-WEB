@@ -7,7 +7,7 @@ const site = path.resolve(__dirname, '../../public_html');
 const read = (name) => fs.readFileSync(path.join(site, name), 'utf8');
 const page = 'coinpre-cursos-conduccion.html';
 for (const consent of ['none', 'analytics', 'all']) {
-  const dom = new JSDOM(read(page), { url: 'https://local.invalid/' + page, runScripts: 'outside-only' });
+  const dom = new JSDOM(read(page), { url: 'https://local.invalid/conduccion', runScripts: 'outside-only' });
   const win = dom.window;
   const doc = win.document;
   const $ = (s) => doc.querySelector(s);

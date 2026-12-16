@@ -128,7 +128,7 @@
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'Preferencias de privacidad');
     panel.innerHTML = `<h2>Tu privacidad en COINPRE</h2>
-      <p>Utilizamos Google Analytics para conocer el uso del sitio y Google Ads para medir resultados de anuncios, solo con tu autorización. Puedes rechazar, permitir solo analítica o aceptar ambas. <a href="politica-cookies.html">Conoce la política de cookies</a>.</p>
+      <p>Utilizamos Google Analytics para conocer el uso del sitio y Google Ads para medir resultados de anuncios, solo con tu autorización. Puedes rechazar, permitir solo analítica o aceptar ambas. <a href="${document.documentElement.dataset.root || '/'}cookies">Conoce la política de cookies</a>.</p>
       <div class="cp-google-consent-actions">
         <button type="button" data-cp-choice="none">Rechazar</button>
         <button type="button" data-cp-choice="analytics">Solo analítica</button>

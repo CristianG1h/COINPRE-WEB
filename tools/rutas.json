@@ -1,0 +1,14 @@
+{
+  "/": "index.html",
+  "/nosotros": "coinpre-nuestra-empresa.html",
+  "/alturas": "coinpre-cursos-alturas.html",
+  "/espacios-confinados": "coinpre-cursos-confinados.html",
+  "/conduccion": "coinpre-cursos-conduccion.html",
+  "/especializados": "coinpre-cursos-alto-riesgo.html",
+  "/soluciones": "coinpre-mas-soluciones.html",
+  "/contacto": "coinpre-contacto.html",
+  "/privacidad": "politica-privacidad.html",
+  "/tratamiento-de-datos": "politica-datos.html",
+  "/cookies": "politica-cookies.html",
+  "/terminos-y-condiciones": "terminos-condiciones.html"
+}

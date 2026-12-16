@@ -1,5 +1,53 @@
 # Apache / LiteSpeed (Hostinger). Local static preview does not apply these rules.
-Options -Indexes
+Options -Indexes -MultiViews
+# Rutas públicas de COINPRE. Mantener en sincronía con tools/rutas.json.
+DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Solo redirigir solicitudes externas. Las reescrituras internas conservan la URL.
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^index\.html$ / [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^coinpre-nuestra-empresa\.html$ /nosotros [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^coinpre-cursos-alturas\.html$ /alturas [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^coinpre-cursos-confinados\.html$ /espacios-confinados [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^coinpre-cursos-conduccion\.html$ /conduccion [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^coinpre-cursos-alto-riesgo\.html$ /especializados [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^coinpre-mas-soluciones\.html$ /soluciones [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^coinpre-contacto\.html$ /contacto [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^politica-privacidad\.html$ /privacidad [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^politica-datos\.html$ /tratamiento-de-datos [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^politica-cookies\.html$ /cookies [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html(?:[?\s]) [NC]
+  RewriteRule ^terminos-condiciones\.html$ /terminos-y-condiciones [R=301,L,NC]
+
+  # Una única ruta por página, sin barra al final.
+  RewriteRule ^(nosotros|alturas|espacios-confinados|conduccion|especializados|soluciones|contacto|privacidad|tratamiento-de-datos|cookies|terminos-y-condiciones)/$ /$1 [R=301,L]
+
+  # Los archivos se mantienen en su ubicación actual.
+  RewriteRule ^nosotros$ coinpre-nuestra-empresa.html [L]
+  RewriteRule ^alturas$ coinpre-cursos-alturas.html [L]
+  RewriteRule ^espacios-confinados$ coinpre-cursos-confinados.html [L]
+  RewriteRule ^conduccion$ coinpre-cursos-conduccion.html [L]
+  RewriteRule ^especializados$ coinpre-cursos-alto-riesgo.html [L]
+  RewriteRule ^soluciones$ coinpre-mas-soluciones.html [L]
+  RewriteRule ^contacto$ coinpre-contacto.html [L]
+  RewriteRule ^privacidad$ politica-privacidad.html [L]
+  RewriteRule ^tratamiento-de-datos$ politica-datos.html [L]
+  RewriteRule ^cookies$ politica-cookies.html [L]
+  RewriteRule ^terminos-y-condiciones$ terminos-condiciones.html [L]
+</IfModule>
+
 # Branded HTTP error pages. Absolute paths also work for deep links.
 ErrorDocument 403 /403.html
 ErrorDocument 404 /404.html

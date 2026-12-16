@@ -6,7 +6,11 @@ const { JSDOM } = require('jsdom');
 const htmlName = 'coinpre-cursos-conduccion.html';
 const site = process.argv[2] || path.resolve(__dirname, '../../public_html');
 const read = (name) => fs.readFileSync(path.join(site, name), 'utf8');
-const dom = new JSDOM(read(htmlName), { url: 'https://test.invalid/' + htmlName, runScripts: 'outside-only' });
+const pages = path.basename(site) === '.pages-site';
+const dom = new JSDOM(read(pages ? 'conduccion/index.html' : htmlName), {
+  url: 'https://test.invalid' + (pages ? '/COINPRE-WEB/conduccion/' : '/conduccion'),
+  runScripts: 'outside-only'
+});
 const win = dom.window,
   $ = (s) => win.document.querySelector(s);
 win.matchMedia = () => ({ matches: true, addEventListener() {} });
@@ -55,6 +59,9 @@ const submit = async (form) => {
   };
   const gear = () => $('input[name=licencia]:checked')?.value;
   assert.equal(gear(), 'B1');
+  const prefix = pages ? '/COINPRE-WEB/' : '/';
+  assert.ok($('#cea-photo').getAttribute('src').startsWith(prefix+'assets/'));
+  assert.ok($('.cp-courses-list a').getAttribute('href').startsWith(prefix+'conduccion'));
   assert.equal(all('.cea-methods li').length, 8);
   assert.equal(all('.cea-payment-preview li').length, 8);
   assert.equal(all('#cea-office-hours>div').length, 4);

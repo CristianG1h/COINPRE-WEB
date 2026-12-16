@@ -2,6 +2,12 @@
 
 La versión de producción se prepara desde `public_html`. Los cambios en `main` actualizan GitHub Pages y la rama `hostinger`. El despliegue en el dominio depende de la configuración del alojamiento.
 
+## Direcciones públicas
+
+Las páginas se enlazan con rutas como `/conduccion`, `/contacto` y `/nosotros`. El listado está en [tools/rutas.json](tools/rutas.json). Al añadir una página, actualiza el listado, las reglas de `public_html/.htaccess`, el menú y las URL de referencia. Mantén el identificador de origen del formulario en `data-page`.
+
+En Hostinger las URL antiguas redirigen con código 301. La vista previa de GitHub Pages usa directorios con barra final y conserva enlaces anteriores mediante redirecciones en el navegador. Para probar las rutas localmente, usa `node tools/preview.cjs`.
+
 ## Cursos de conducción · 16 de diciembre de 2026
 
 La página `public_html/coinpre-cursos-conduccion.html` ofrece A2, B1, C1, refuerzo (RF), prueba de conducción (P) y recategorización (R). También permite solicitar carro y moto juntos. El menú y el año del pie se comparten entre las páginas. La medición de Google depende de las preferencias de consentimiento.

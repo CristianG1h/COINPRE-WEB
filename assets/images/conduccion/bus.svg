@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 244">
+  <defs>
+    <linearGradient id="metal" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#ecf0f5"/><stop offset="1" stop-color="#b5c1d4"/></linearGradient>
+    <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#66829d"/><stop offset=".46" stop-color="#344967"/><stop offset="1" stop-color="#131e34"/></linearGradient>
+    <g id="tire"><ellipse rx="21" ry="25" fill="#141d30"/><ellipse cx="5" rx="19" ry="25" fill="#303b52"/><ellipse cx="6" rx="12" ry="16" fill="url(#metal)"/><ellipse cx="8" rx="6" ry="8" fill="#68738a"/></g>
+  </defs>
+  <ellipse cx="180" cy="217" rx="151" ry="11" opacity=".13" fill="#192440"/>
+  <use href="#tire" x="70" y="194"/><use href="#tire" x="290" y="169"/>
+  <path d="m24 112 7-29q2-16 20-18l154-32q17-3 36 0l72 13q14 3 14 18l5 102-193 54-105-15q-11-1-11-15z" stroke="#9dadc3" fill="url(#metal)"/>
+  <path d="m147 89 167-38q10-3 11 10l6 104-185 52z" fill="#c8d2df"/>
+  <path d="M33 85q2-13 19-12l75 8q14 2 14 13l-1 72-110-12zm119 6 165-37 3 54-168 41z" fill="url(#glass)"/>
+  <g stroke="#98a9c3" stroke-width="3"><path d="M184 82v59m27-65v58m24-64v59m24-64v57m22-62v58m21-63v56"/></g>
+  <path d="m147 164 183-47v21l-182 51zm-122-4 117 12v18L25 177z" fill="#f45116"/>
+  <path d="m220 135 26-6v61l-26 7zM147 97l29-6v114l-29 9z" fill="url(#glass)"/><path d="m162 98v110m71-73v58" stroke="#8a98ad" stroke-width="2"/>
+  <path d="m28 179 25 6 7 8-27-4zm82 12 27-1-3 11-27 1z" fill="white"/><path d="m62 183 41 4-2 10-34-4z" fill="#253453"/><path d="m68 199 26 3v9l-26-4z" fill="#f7b318"/>
+  <path d="m172 211q1-53 32-52 20 2 20 38L174 211m90-26q4-48 25-47 19 0 21 35z" fill="#182238"/>
+  <use href="#tire" x="196" y="197"/><use href="#tire" x="286" y="172"/>
+  <path d="m45 136 32-4m43 10-31-6" stroke="#1a2338" stroke-width="2"/>
+</svg>

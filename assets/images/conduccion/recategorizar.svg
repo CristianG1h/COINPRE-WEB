@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 244">
+  <defs>
+    <linearGradient id="metal" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#ecf0f5"/><stop offset="1" stop-color="#b5c1d4"/></linearGradient>
+    <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#66829d"/><stop offset=".46" stop-color="#344967"/><stop offset="1" stop-color="#131e34"/></linearGradient>
+    <g id="tire"><ellipse rx="21" ry="25" fill="#141d30"/><ellipse cx="5" rx="19" ry="25" fill="#303b52"/><ellipse cx="6" rx="12" ry="16" fill="url(#metal)"/><ellipse cx="8" rx="6" ry="8" fill="#68738a"/></g>
+  </defs>
+  <ellipse cx="180" cy="217" rx="151" ry="11" opacity=".13" fill="#192440"/>
+  <g transform="rotate(-8 175 120)">
+    <rect x="41" y="34" width="256" height="166" rx="18" fill="#8393a9"/>
+    <rect x="41" y="30" width="256" height="166" rx="18" fill="url(#metal)" stroke="#a4b4c8"/>
+    <path d="M41 71V48q0-18 18-18h220q18 0 18 18v23z" fill="url(#glass)"/>
+    <path d="M65 52h94" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <rect x="62" y="87" width="73" height="86" rx="8" fill="#fff"/><circle cx="98" cy="115" r="15" fill="#586e91"/><path d="M71 163q0-28 27-28t27 28z" fill="#586e91"/>
+    <path stroke="#697b91" d="M159 99h111m-111 24h76m-76 22h40" stroke-linecap="round" stroke-width="7"/>
+  </g>
+  <circle cx="268" cy="167" r="51" fill="#f45116"/><path stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" stroke-linejoin="round" d="M243 155h49l-14-14m15 38h-49l14 14"/>
+</svg>

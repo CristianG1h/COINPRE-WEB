@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 244">
+  <defs>
+    <linearGradient id="metal" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#ecf0f5"/><stop offset="1" stop-color="#b5c1d4"/></linearGradient>
+    <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#66829d"/><stop offset=".46" stop-color="#344967"/><stop offset="1" stop-color="#131e34"/></linearGradient>
+    <g id="tire"><ellipse rx="21" ry="25" fill="#141d30"/><ellipse cx="5" rx="19" ry="25" fill="#303b52"/><ellipse cx="6" rx="12" ry="16" fill="url(#metal)"/><ellipse cx="8" rx="6" ry="8" fill="#68738a"/></g>
+  </defs>
+  <ellipse cx="180" cy="217" rx="151" ry="11" opacity=".13" fill="#192440"/>
+  <path d="m133 53 88-24 109 23v119l-112 20-85-29z" fill="url(#metal)" stroke="#8999af" stroke-width="1.5"/>
+  <path d="m226 78 104-26v119l-104 20z" fill="#c2cede"/><path d="m133 53 93 25v113l-93-29z" fill="#9cabbe"/>
+  <g stroke="#b1bdca" stroke-width="3"><path d="M238 82v100m12-102v99m12-102v99m12-102v99m12-102v99m12-102v99m12-102v99m12-102v99"/></g>
+  <path fill="#1a243f" d="m190 158 140-19v32l-141 34z"/><path d="m188 152 142-22v8l-141 22z" fill="#f45116"/>
+  <path fill="#161f34" d="m50 165 189 6 82-18v19l-171 46-100-12z"/><use href="#tire" x="74" y="196"/><use href="#tire" x="290" y="177"/>
+  <path d="m31 139 15-54q3-12 14-13l79-7 50 15q9 2 9 12v96l-64 28-100-14q-9-2-8-14z" fill="url(#metal)" stroke="#9daabe" stroke-width="1.5"/>
+  <path d="m144 92 52-8v100l-59 27z" fill="#afbacd"/><path d="m40 139 11-47 87 7-6 48zm105 8 6-46 34-5v39z" fill="url(#glass)"/>
+  <path d="m28 150 106 8 62-25v6l-62 26-106-9z" fill="#f45116"/><path d="m50 164 61 6-4 26-52-6z" fill="#16233b"/>
+  <path d="m55 171 52 5m-50 3 48 5m-45 2 43 5" stroke="#637187" stroke-width="2"/>
+  <path d="m29 173 18 3 4 12-22-4zm88 10 16-2-2 13-17 1z" fill="#fff"/><path d="m68 197 24 2v8l-24-2z" fill="#fbbd31"/>
+  <path d="m141 210q6-52 36-46 16 2 17 30" fill="#202b43"/><use href="#tire" x="168" y="201"/>
+  <path d="m144 135-5-24-9-2v21zm-111-5-6-4 2-20 9 4z" fill="#1b293f"/>
+</svg>

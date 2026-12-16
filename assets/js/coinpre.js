@@ -1,4 +1,4 @@
-/* Shared interactions. No trackers or personal data are sent to analytics. */
+/* Shared interactions. Conversion events contain no personal contact details. */
 (() => {
  'use strict';
  const phone = '573107918133'; // Línea comercial principal confirmada para todos los enlaces de WhatsApp.
@@ -16,7 +16,7 @@
  const [context, notes] = contexts[path] || contexts['index.html'];
  const titleOf = el => el?.closest('.product-details')?.querySelector('.product-details__title')?.textContent.trim().replace(/\s+/g,' ');
  const urlFor = service => 'https://wa.me/' + phone + '?text=' + encodeURIComponent(`Hola, COINPRE. Estoy visitando la página de ${context}${service && service !== context ? ` y me interesa ${service}` : ''}. Quisiera información sobre requisitos, disponibilidad e inscripción. Gracias.`);
- const event = (name,service) => window.dispatchEvent(new CustomEvent('coinpre:lead',{detail:{event:name,service,page:path}}));
+ const event = (name,service,requestId) => window.dispatchEvent(new CustomEvent('coinpre:lead',{detail:{event:name,service,page:path,...(requestId?{request_id:requestId}:{})}}));
  document.querySelectorAll('[data-whatsapp]').forEach(a => { a.href=urlFor(titleOf(a)); a.target='_blank'; a.rel='noopener noreferrer'; a.addEventListener('click',()=>event('whatsapp_click',titleOf(a)||context)); });
  const menu=document.querySelector('.cp-menu-toggle'), nav=document.querySelector('#cp-nav');
  const setMenuOpen = open => {
@@ -174,14 +174,20 @@
    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),45000);
    try{
     const config=window.COINPRE_MAIL;
-    if(!config?.endpoint || !config?.anonKey)throw new Error('Estamos configurando el envío por correo. Por ahora puedes escribirnos por WhatsApp.');
+    if(!config?.endpoint)throw new Error('Estamos configurando el envío por correo. Por ahora puedes escribirnos por WhatsApp.');
     requestId ||= crypto.randomUUID();
     const payload=Object.fromEntries(new FormData(form));
     payload.request_id=requestId;
     payload.form_label=form.closest('dialog')?'Inscripción en ventana':'Formulario de la página';
-    const response=await fetch(config.endpoint,{method:'POST',body:JSON.stringify(payload),signal:controller.signal,headers:{Accept:'application/json','Content-Type':'application/json',Authorization:'Bearer '+config.anonKey,apikey:config.anonKey}});
+    const headers={Accept:'application/json','Content-Type':'application/json'};
+    // GitHub Pages usa la función de Supabase. En Hostinger se usa el PHP del dominio.
+    if(config.anonKey){
+     headers.Authorization='Bearer '+config.anonKey;
+     headers.apikey=config.anonKey;
+    }
+    const response=await fetch(config.endpoint,{method:'POST',body:JSON.stringify(payload),signal:controller.signal,cache:'no-store',credentials:'same-origin',headers});
     const data=await response.json();if(!response.ok||data.ok!==true)throw new Error(data.message||'No fue posible enviar. Intenta de nuevo o escríbenos por WhatsApp.');
-    event('form_success',form.elements.service.value);status.textContent=data.message;form.reset();requestId=null;form.elements.service.value=context;form.elements.source.value=path;
+    event('form_success',form.elements.service.value,requestId);status.textContent=data.message;form.reset();requestId=null;form.elements.service.value=context;form.elements.source.value=path;
    }catch(error){status.dataset.error='true';status.textContent=error.name==='AbortError'?'No pudimos confirmar el envío. Escríbenos por WhatsApp antes de reenviar.':(error instanceof SyntaxError?'No pudimos confirmar el envío. Puedes contactarnos por WhatsApp.':error.message);}
    finally{clearTimeout(timeout);button.disabled=false;}
   });

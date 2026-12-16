@@ -1,6 +1,17 @@
 (() => {
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // El pie sigue el calendario de Bogotá, incluso si el visitante está en otro país.
+  const year = document.querySelector('[data-cp-year]');
+  if (year) {
+    const calendar = new Intl.DateTimeFormat('es-CO', { year: 'numeric', timeZone: 'America/Bogota' });
+    const refreshYear = () => {
+      year.dateTime = year.textContent = calendar.format(new Date());
+    };
+    refreshYear();
+    window.addEventListener('pageshow', refreshYear);
+    document.addEventListener('visibilitychange', refreshYear);
+  }
   const videoUrl = 'https://res.cloudinary.com/dvijxvg4i/video/upload/v1793212923/Coinpre.mp4';
   document.querySelectorAll('.cp-submenu-toggle').forEach(button => {
     const item = button.parentElement;
@@ -212,6 +223,12 @@
   // JavaScript/IntersectionObserver is unavailable or reduced motion is set.
   if ('IntersectionObserver' in window && !reduced.matches) {
     const revealSelectors = [
+      '#cea .cea-heading', '#cea .cea-selector', '#cea .cea-details', '#cea .cea-pair',
+      '#cea #cea-distinction', '#cea #cea-results', '#cea .cea-pick',
+      '#cea .cea-pay .cea-split > div', '#cea .cea-media', '#cea .cea-fleet .cea-split > div:last-child > *',
+      '#cea .cea-path-heading', '#cea .cea-route-stop', '#cea .cea-reference',
+      '#cea .cea-perks', '#cea .cea-office', '#cea .cea-spaces', '#cea .cea-faq > *',
+      '#cea .cea-end .cea-wrap',
       '.cp-page-hero .container',
       '.cp-site .section-title',
       '.process-two__single',

@@ -1,10 +1,29 @@
 # COINPRE · Sitio web
 
-La versión más reciente del sitio está en `public_html`. Este repositorio guarda el código fuente y los recursos de la web, sin activar por sí solo ninguna publicación en Hostinger.
+La versión de producción se prepara desde `public_html`. Los cambios en `main` actualizan GitHub Pages y la rama `hostinger`. El despliegue en el dominio depende de la configuración del alojamiento.
+
+## Cursos de conducción · 16 de diciembre de 2026
+
+La página `public_html/coinpre-cursos-conduccion.html` ofrece A2, B1, C1, refuerzo (RF), prueba de conducción (P) y recategorización (R). También permite solicitar carro y moto juntos. El menú y el año del pie se comparten entre las páginas. La medición de Google depende de las preferencias de consentimiento.
+
+En `public_html/assets/js/conduccion-datos.js` se actualizan las tarifas en pesos y las horas de teoría, práctica y taller en `rates`, los precios conjuntos en `combinedRates` y el horario de Fontibón en `officeHours`. Mantén los datos pendientes en `null`. Las imágenes de recepción, aula y señalización son ilustrativas. Cuando dispongas de fotografías, actualiza `spaces` y cambia `illustrative` a `false`.
+
+Hostinger usa `assets/inc/sendemail.php` con la configuración privada fuera de la carpeta pública. GitHub Pages conserva Supabase mediante `tools/mail-config.pages.js` durante la compilación. La vista previa excluye PHP, las reglas de Apache y la verificación del dominio principal.
+
+Las pruebas opcionales del CEA usan Node 22 y jsdom 26. Simulan los envíos y la medición localmente.
+
+```sh
+npm install --no-save --no-package-lock jsdom@26.1.0
+node tools/prepare-pages.mjs
+node tests/cea/prueba-formulario.cjs
+node tests/cea/prueba-formulario.cjs .pages-site
+node tests/cea/prueba-medicion.cjs
+```
+
 
 ## Correos transaccionales · 29 de octubre de 2026
 
-Los formularios de GitHub Pages envían mediante Supabase y Brevo: aviso a contacto@coinpresas.co, copia temporal a Cristian y confirmación al visitante. La clave privada está en Supabase, nunca en el repositorio. Configuración, pruebas y mantenimiento: [CORREOS-BREVO](docs/CORREOS-BREVO.md). El PHP previo queda como legado sin uso por el formulario actual. El servidor solo acepta los dominios publicados, no localhost.
+Los formularios de GitHub Pages envían mediante Supabase y Brevo: aviso a contacto@coinpresas.co, copia temporal a Cristian y confirmación al visitante. La clave privada está en Supabase, nunca en el repositorio. Configuración, pruebas y mantenimiento: [CORREOS-BREVO](docs/CORREOS-BREVO.md). El servidor solo acepta los dominios publicados, no localhost.
 
 ## Ajustes de contacto y móvil · versión 10 (28 de octubre de 2026)
 

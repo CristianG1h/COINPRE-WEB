@@ -24,3 +24,8 @@ node_modules/
 .pages-site/
 coinpre-mail-data/
 **/coinpre-mail-data/
+
+# Copias locales del hosting y paquetes de revisión
+public_html/assets.[0-9]*/
+.trash/
+entrega-conduccion/
